@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -49,7 +50,7 @@ def main(embedder_name: str = os.environ.get("EMBEDDER", "fastembed")) -> dict:
         abl["rerank"]["with" if rr else "without"] = retrieval_metrics(idx, text_gold, "hybrid", rerank=rr)
     # end-to-end answer accuracy for rerank on/off and modes (held-out test split)
     e2e = {}
-    g = {"min_dense": settings.min_dense, "min_cover": settings.min_cover}
+    g: dict[str, Any] = {"min_dense": settings.min_dense, "min_cover": settings.min_cover}
     variants = {
         "bm25": Settings(mode="bm25", **g),
         "dense": Settings(mode="dense", **g),
