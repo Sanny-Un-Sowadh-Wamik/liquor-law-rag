@@ -34,3 +34,8 @@ The enforcement actions and Commission decisions pages list named businesses and
 
 ## ADR-008: Single-page HTML UI instead of Streamlit (2026-12-22)
 Smaller runtime, full control over citations and the disclaimer, and it is served by the same FastAPI process.
+
+## ADR-009: Apple-style interface
+**Decision.** The dashboard (and the P03 and P05 web UIs) use an Apple-style system: SF system font stack, grouped grey background with white cards and hairlines, a segmented control for pages, a translucent sticky toolbar for filters (solid when the user asks for reduced transparency), tabular numerals, 28 px controls on desktop and 44 px on touch, 2 px focus rings, reduced-motion support, and light/dark from the system setting with no in-app switch. The brand colour is kept to the title mark and the main data series rather than a header band.
+**Verification.** Chart colours are CSS variables (no hard-coded hex in `app.js`, tested); every series and text colour is tested for WCAG contrast against the card colour in both appearances (3:1 for graphics, 4.5:1 for text). Not verified: VoiceOver, increased-contrast mode, and real touch devices. The Apple HIG reference pages were not available in this session, so this follows the design skill's summary rules, not the pages themselves.
+
