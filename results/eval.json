@@ -1,0 +1,196 @@
+{
+ "embedder": "BAAI/bge-small-en-v1.5",
+ "llm": "extractive-local+ce",
+ "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+ "corpus": {
+  "pages": 66,
+  "chunks": {
+   "small": 992,
+   "medium": 738,
+   "large": 670
+  }
+ },
+ "gate": {
+  "min_dense": 0.75,
+  "min_cover": 0.8
+ },
+ "dev": {
+  "n": 27,
+  "answer_accuracy": {
+   "factual": 0.7143,
+   "multihop": 0.5,
+   "data": 1.0
+  },
+  "refusal_accuracy": 1.0,
+  "false_refusal_rate": 0.0,
+  "citation_precision": 0.5833,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 1.0,
+  "latency_ms_mean": 575.2,
+  "latency_ms_p95": 1044.5
+ },
+ "test": {
+  "n": 54,
+  "answer_accuracy": {
+   "factual": 0.6923,
+   "multihop": 0.5,
+   "data": 1.0
+  },
+  "refusal_accuracy": 1.0,
+  "false_refusal_rate": 0.025,
+  "citation_precision": 0.7366,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 1.0,
+  "latency_ms_mean": 592.9,
+  "latency_ms_p95": 1364.8
+ },
+ "all": {
+  "n": 81,
+  "answer_accuracy": {
+   "factual": 0.7,
+   "multihop": 0.5,
+   "data": 1.0
+  },
+  "refusal_accuracy": 1.0,
+  "false_refusal_rate": 0.0164,
+  "citation_precision": 0.6844,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 1.0,
+  "latency_ms_mean": 577.3,
+  "latency_ms_p95": 1201.0
+ },
+ "ablations": {
+  "retrieval_mode": {
+   "bm25": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.8583,
+    "evidence_recall@5": 0.875,
+    "evidence_mrr": 0.7028
+   },
+   "dense": {
+    "n": 48,
+    "page_recall@5": 0.9896,
+    "page_mrr": 0.8705,
+    "evidence_recall@5": 0.8646,
+    "evidence_mrr": 0.7253
+   },
+   "hybrid": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427
+   }
+  },
+  "chunk_size": {
+   "small": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.8663,
+    "evidence_recall@5": 0.8542,
+    "evidence_mrr": 0.7236,
+    "chunks": 992
+   },
+   "medium": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427,
+    "chunks": 738
+   },
+   "large": {
+    "n": 48,
+    "page_recall@5": 0.9896,
+    "page_mrr": 0.9174,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7681,
+    "chunks": 670
+   }
+  },
+  "rerank": {
+   "without": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427
+   },
+   "with": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.9236,
+    "evidence_recall@5": 0.9583,
+    "evidence_mrr": 0.8316
+   }
+  }
+ },
+ "end_to_end_test": {
+  "bm25": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6538,
+    "multihop": 0.1667,
+    "data": 1.0
+   },
+   "refusal_accuracy": 1.0,
+   "false_refusal_rate": 0.025,
+   "citation_precision": 0.6989,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 1.0,
+   "latency_ms_mean": 134.5,
+   "latency_ms_p95": 317.7
+  },
+  "dense": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6538,
+    "multihop": 0.3333,
+    "data": 1.0
+   },
+   "refusal_accuracy": 1.0,
+   "false_refusal_rate": 0.075,
+   "citation_precision": 0.7471,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 1.0,
+   "latency_ms_mean": 119.0,
+   "latency_ms_p95": 287.6
+  },
+  "hybrid": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6923,
+    "multihop": 0.1667,
+    "data": 1.0
+   },
+   "refusal_accuracy": 1.0,
+   "false_refusal_rate": 0.0,
+   "citation_precision": 0.7396,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 1.0,
+   "latency_ms_mean": 128.0,
+   "latency_ms_p95": 316.1
+  },
+  "hybrid+rerank": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6923,
+    "multihop": 0.5,
+    "data": 1.0
+   },
+   "refusal_accuracy": 1.0,
+   "false_refusal_rate": 0.025,
+   "citation_precision": 0.7366,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 1.0,
+   "latency_ms_mean": 576.3,
+   "latency_ms_p95": 1330.7
+  }
+ },
+ "gold": {
+  "total": 81,
+  "dev": 27,
+  "test": 54
+ }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Victorian liquor licensing assistant</title>
+<style>
+:root{--bg:#f6f3f0;--card:#fff;--ink:#1c1917;--mut:#57534e;--line:#e7e2dd;--wine:#7a1f3d;--wine-d:#561329;--blue:#0b63a8;--warn:#92400e;--ok:#166534}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--wine-d),var(--wine));color:#fff;padding:22px 24px 26px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.88;font-size:13.5px;max-width:760px}
+main{max-width:860px;margin:-18px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(28,25,23,.06),0 6px 20px rgba(28,25,23,.06);padding:18px 20px;margin-bottom:14px}
+form{display:flex;gap:10px}input[type=text]{flex:1;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+button.go{background:var(--wine);color:#fff;border:0;border-radius:10px;padding:0 22px;font:inherit;font-weight:650;cursor:pointer}
+button.go:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--wine)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px}
+.b-text{background:#e0eefb;color:#0b4a82}.b-data{background:#dcfce7;color:var(--ok)}.b-refused{background:#fef3c7;color:var(--warn)}
+.answer{white-space:pre-wrap}.answer sup{font-weight:700;color:var(--wine)}
+ol.cites{padding-left:20px;margin:10px 0 0;font-size:13.5px}ol.cites li{margin:4px 0}ol.cites small{color:var(--mut)}
+.meta{color:var(--mut);font-size:12.5px;margin-top:10px}
+.disclaimer{background:#faf5f7;border-left:3px solid var(--wine);padding:9px 12px;font-size:12.5px;color:#3b1d29;border-radius:0 8px 8px 0;margin-top:12px}
+.err{color:#b4232c}
+footer{max-width:860px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>Victorian liquor licensing assistant</h1>
+<p>Answers from Liquor Control Victoria guidance pages and the licence register, with sources. It says so when it cannot find something, and it never gives legal advice or compliance rulings.</p></header>
+<main>
+<section class="card"><form id="f" aria-label="Ask a question"><input id="q" type="text" maxlength="500" placeholder="e.g. What hours can a general licence trade on Sunday?" aria-label="Question" autocomplete="off" required>
+<button class="go" id="go" type="submit">Ask</button></form>
+<div class="chips" id="chips" aria-label="Example questions"></div></section>
+<div id="out" aria-live="polite"></div>
+<section class="card"><b>Not legal advice.</b> General information from Liquor Control Victoria guidance pages on the dates shown, plus counts from the monthly licence register. Rules and fees change; check the source page before acting.</section>
+</main>
+<footer>Sources: vic.gov.au (CC BY 4.0, © State Government of Victoria); licence register: Liquor Control Victoria (CC BY 4.0). The Act itself is not held: the official file host does not allow automated access.</footer>
+<script>
+const examples=["What hours can a general licence trade on Sunday?","How much is the application fee for a packaged liquor licence?","What happens at 10 demerit points?","Who counts as a responsible adult for a minor?","How many packaged liquor licences are in Brunswick?","Which council has the most late night licences?"];
+const $=s=>document.querySelector(s);
+const chips=$("#chips");examples.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{$("#q").value=t;ask(t)};chips.appendChild(b)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(a){
+  const badge=a.refused?'<span class="badge b-refused">No answer from sources</span>':a.route==="data"?'<span class="badge b-data">Licence register</span>':'<span class="badge b-text">Guidance pages</span>';
+  const text=esc(a.text).replace(/\[(\d+)\]/g,"<sup>[$1]</sup>");
+  const cites=(a.citations||[]).map(c=>`<li>${c.url&&c.url.startsWith("http")?`<a href="${esc(c.url)}" rel="noopener" target="_blank">${esc(c.title)}</a>`:esc(c.title)} <small>· ${esc(c.heading||"")}${c.updated?` · updated ${esc(c.updated)}`:""}</small></li>`).join("");
+  $("#out").innerHTML=`<section class="card">${badge}<div class="answer" style="margin-top:8px">${text}</div>${cites?`<ol class="cites">${cites}</ol>`:""}
+  <div class="meta">${a.confidence&&a.confidence.top_dense!==undefined?`Retrieval confidence ${a.confidence.top_dense} · `:""}${a.latency_ms} ms · route: ${esc(a.route)}</div><div class="disclaimer">${esc(a.disclaimer)}</div></section>`;
+}
+async function ask(q){
+  $("#go").disabled=true;$("#out").innerHTML='<section class="card">Searching the sources…</section>';
+  try{const r=await fetch("/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:q})});
+    if(!r.ok)throw new Error(r.status===422?"Please enter a question of 3 to 500 characters.":"The service is not ready ("+r.status+").");
+    render(await r.json());}catch(e){$("#out").innerHTML=`<section class="card err">${esc(e.message)}</section>`}
+  $("#go").disabled=false;
+}
+$("#f").addEventListener("submit",e=>{e.preventDefault();ask($("#q").value.trim())});
+</script>
+</body></html>

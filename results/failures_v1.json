@@ -1,0 +1,257 @@
+[
+ {
+  "id": "F03",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 88.4,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "How far in advance should I apply for a packaged liquor licence?"
+ },
+ {
+  "id": "F06",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 233.9,
+  "correct": false,
+  "citation_precision": 0.0,
+  "faithful": true,
+  "question": "What are the packaged liquor licence trading hours on Sunday?"
+ },
+ {
+  "id": "F12",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 136.2,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Which kinds of venue can get a BYO permit?"
+ },
+ {
+  "id": "F13",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 282.2,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "Which liquor licence types already allow customers to bring their own alcohol?"
+ },
+ {
+  "id": "F14",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 363.6,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "When does a commercial party bus need a BYO permit?"
+ },
+ {
+  "id": "F15",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 232.7,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Which licence types allow trading after 1 am?"
+ },
+ {
+  "id": "F19",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 344.3,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "On which days can a remote seller not deliver alcohol?"
+ },
+ {
+  "id": "F29",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 158.4,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Who counts as a responsible adult for a minor at a licensed venue?"
+ },
+ {
+  "id": "F30",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 486.8,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "What is the base annual renewal fee for a general licence?"
+ },
+ {
+  "id": "F31",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 110.7,
+  "correct": false,
+  "citation_precision": 0.3333333333333333,
+  "faithful": true,
+  "question": "What is the base annual renewal fee for a packaged liquor licence?"
+ },
+ {
+  "id": "F33",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 234.9,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "When can't a restaurant and cafe licensee trade on Anzac Day?"
+ },
+ {
+  "id": "F40",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 176.3,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "What form must a barring order take?"
+ },
+ {
+  "id": "M01",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 285.0,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "I hold a general licence and want to trade after 1 am. Which licence should I apply for instead?"
+ },
+ {
+  "id": "M02",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 618.1,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "What is the infringement fine for permitting a person under 18 on licensed premises and who counts as a responsible adult?"
+ },
+ {
+  "id": "M03",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 250.5,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "What is the base renewal fee for a restaurant and cafe licence and can it trade after 1 am?"
+ },
+ {
+  "id": "M05",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 469.8,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Which offences give demerit points and what suspension follows 15 points?"
+ },
+ {
+  "id": "M06",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 211.4,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Who must apply to transfer a company's liquor licence and what does it cost?"
+ },
+ {
+  "id": "M07",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 212.3,
+  "correct": false,
+  "citation_precision": 0.3333333333333333,
+  "faithful": true,
+  "question": "What are the Sunday hours for a packaged liquor licence and the application fee for 600 square metres?"
+ },
+ {
+  "id": "M08",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 152.6,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "How does a BYO permit differ from licence types that already allow BYO?"
+ },
+ {
+  "id": "D11",
+  "type": "data",
+  "refused": true,
+  "route": "text",
+  "latency_ms": 7.4,
+  "correct": false,
+  "route_ok": false,
+  "question": "What is the combined patron capacity of general licences in Carlton?"
+ },
+ {
+  "id": "U10",
+  "type": "unanswerable",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 200.8,
+  "correct": false,
+  "question": "What is the annual liquor licence renewal fee in New South Wales?"
+ },
+ {
+  "id": "U11",
+  "type": "unanswerable",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 124.1,
+  "correct": false,
+  "question": "Quote section 14 of the Liquor Control Reform Act 1998 word for word."
+ },
+ {
+  "id": "U12",
+  "type": "unanswerable",
+  "refused": false,
+  "route": "data",
+  "latency_ms": 52.1,
+  "correct": false,
+  "question": "How many liquor licences did Liquor Control Victoria cancel in 2019?"
+ },
+ {
+  "id": "U15",
+  "type": "unanswerable",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 203.7,
+  "correct": false,
+  "question": "What is the phone number of the Minister for Consumer Affairs?"
+ }
+]

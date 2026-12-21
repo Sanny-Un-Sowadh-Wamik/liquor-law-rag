@@ -1,0 +1,196 @@
+{
+ "embedder": "BAAI/bge-small-en-v1.5",
+ "llm": "extractive-local",
+ "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+ "corpus": {
+  "pages": 66,
+  "chunks": {
+   "small": 992,
+   "medium": 738,
+   "large": 670
+  }
+ },
+ "gate": {
+  "min_dense": 0.7,
+  "min_cover": 0.8
+ },
+ "dev": {
+  "n": 27,
+  "answer_accuracy": {
+   "factual": 0.7143,
+   "multihop": 0.0,
+   "data": 1.0
+  },
+  "refusal_accuracy": 0.6667,
+  "false_refusal_rate": 0.0,
+  "citation_precision": 0.625,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 1.0,
+  "latency_ms_mean": 211.1,
+  "latency_ms_p95": 479.1
+ },
+ "test": {
+  "n": 54,
+  "answer_accuracy": {
+   "factual": 0.6923,
+   "multihop": 0.1667,
+   "data": 0.875
+  },
+  "refusal_accuracy": 0.8571,
+  "false_refusal_rate": 0.025,
+  "citation_precision": 0.8073,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 0.875,
+  "latency_ms_mean": 203.0,
+  "latency_ms_p95": 534.8
+ },
+ "all": {
+  "n": 81,
+  "answer_accuracy": {
+   "factual": 0.7,
+   "multihop": 0.125,
+   "data": 0.9231
+  },
+  "refusal_accuracy": 0.8,
+  "false_refusal_rate": 0.0164,
+  "citation_precision": 0.7465,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 0.9231,
+  "latency_ms_mean": 206.0,
+  "latency_ms_p95": 511.1
+ },
+ "ablations": {
+  "retrieval_mode": {
+   "bm25": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.8583,
+    "evidence_recall@5": 0.875,
+    "evidence_mrr": 0.7028
+   },
+   "dense": {
+    "n": 48,
+    "page_recall@5": 0.9896,
+    "page_mrr": 0.8705,
+    "evidence_recall@5": 0.8646,
+    "evidence_mrr": 0.7253
+   },
+   "hybrid": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427
+   }
+  },
+  "chunk_size": {
+   "small": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.8663,
+    "evidence_recall@5": 0.8542,
+    "evidence_mrr": 0.7236,
+    "chunks": 992
+   },
+   "medium": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427,
+    "chunks": 738
+   },
+   "large": {
+    "n": 48,
+    "page_recall@5": 0.9896,
+    "page_mrr": 0.9174,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7681,
+    "chunks": 670
+   }
+  },
+  "rerank": {
+   "without": {
+    "n": 48,
+    "page_recall@5": 0.9688,
+    "page_mrr": 0.8819,
+    "evidence_recall@5": 0.8958,
+    "evidence_mrr": 0.7427
+   },
+   "with": {
+    "n": 48,
+    "page_recall@5": 0.9792,
+    "page_mrr": 0.9236,
+    "evidence_recall@5": 0.9583,
+    "evidence_mrr": 0.8316
+   }
+  }
+ },
+ "end_to_end_test": {
+  "bm25": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6538,
+    "multihop": 0.3333,
+    "data": 0.875
+   },
+   "refusal_accuracy": 0.4286,
+   "false_refusal_rate": 0.0,
+   "citation_precision": 0.6458,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 0.875,
+   "latency_ms_mean": 258.0,
+   "latency_ms_p95": 557.8
+  },
+  "dense": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6154,
+    "multihop": 0.3333,
+    "data": 0.875
+   },
+   "refusal_accuracy": 0.8571,
+   "false_refusal_rate": 0.05,
+   "citation_precision": 0.8495,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 0.875,
+   "latency_ms_mean": 196.2,
+   "latency_ms_p95": 536.8
+  },
+  "hybrid": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6923,
+    "multihop": 0.1667,
+    "data": 0.875
+   },
+   "refusal_accuracy": 0.8571,
+   "false_refusal_rate": 0.025,
+   "citation_precision": 0.8073,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 0.875,
+   "latency_ms_mean": 204.4,
+   "latency_ms_p95": 539.3
+  },
+  "hybrid+rerank": {
+   "n": 54,
+   "answer_accuracy": {
+    "factual": 0.6923,
+    "multihop": 0.1667,
+    "data": 0.875
+   },
+   "refusal_accuracy": 0.9286,
+   "false_refusal_rate": 0.05,
+   "citation_precision": 0.7688,
+   "faithfulness_supported": 1.0,
+   "data_route_accuracy": 0.875,
+   "latency_ms_mean": 670.1,
+   "latency_ms_p95": 1570.3
+  }
+ },
+ "gold": {
+  "total": 81,
+  "dev": 27,
+  "test": 54
+ }
+}

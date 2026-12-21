@@ -1,0 +1,12 @@
+services:
+  assistant:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      LLM: ${LLM:-extractive}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./data:/data:ro        # chunks_medium.jsonl produced by `make corpus`
+      - models:/models
+volumes:
+  models: {}

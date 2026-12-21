@@ -1,0 +1,178 @@
+[
+ {
+  "id": "F06",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 690.9,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "What are the packaged liquor licence trading hours on Sunday?"
+ },
+ {
+  "id": "F09",
+  "type": "factual",
+  "refused": true,
+  "route": "text",
+  "latency_ms": 634.3,
+  "correct": false,
+  "citation_precision": null,
+  "faithful": null,
+  "question": "What share of customers must be able to sit at a restaurant and cafe venue?"
+ },
+ {
+  "id": "F12",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 694.2,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Which kinds of venue can get a BYO permit?"
+ },
+ {
+  "id": "F13",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 624.6,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "Which liquor licence types already allow customers to bring their own alcohol?"
+ },
+ {
+  "id": "F14",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 809.9,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "When does a commercial party bus need a BYO permit?"
+ },
+ {
+  "id": "F15",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 624.7,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "Which licence types allow trading after 1 am?"
+ },
+ {
+  "id": "F22",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 797.7,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "How big must an event be to need a major event liquor licence?"
+ },
+ {
+  "id": "F29",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 673.8,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "Who counts as a responsible adult for a minor at a licensed venue?"
+ },
+ {
+  "id": "F30",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 759.8,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "What is the base annual renewal fee for a general licence?"
+ },
+ {
+  "id": "F31",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 772.1,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "What is the base annual renewal fee for a packaged liquor licence?"
+ },
+ {
+  "id": "F33",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 697.7,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "When can't a restaurant and cafe licensee trade on Anzac Day?"
+ },
+ {
+  "id": "F40",
+  "type": "factual",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 723.2,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "What form must a barring order take?"
+ },
+ {
+  "id": "M02",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 1290.5,
+  "correct": false,
+  "citation_precision": 0.5,
+  "faithful": true,
+  "question": "What is the infringement fine for permitting a person under 18 on licensed premises and who counts as a responsible adult?"
+ },
+ {
+  "id": "M03",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 859.7,
+  "correct": false,
+  "citation_precision": 0.6666666666666666,
+  "faithful": true,
+  "question": "What is the base renewal fee for a restaurant and cafe licence and can it trade after 1 am?"
+ },
+ {
+  "id": "M07",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 913.5,
+  "correct": false,
+  "citation_precision": 0.0,
+  "faithful": true,
+  "question": "What are the Sunday hours for a packaged liquor licence and the application fee for 600 square metres?"
+ },
+ {
+  "id": "M08",
+  "type": "multihop",
+  "refused": false,
+  "route": "text",
+  "latency_ms": 714.8,
+  "correct": false,
+  "citation_precision": 1.0,
+  "faithful": true,
+  "question": "How does a BYO permit differ from licence types that already allow BYO?"
+ }
+]
