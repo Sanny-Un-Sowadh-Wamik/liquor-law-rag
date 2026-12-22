@@ -1,0 +1,3 @@
+rank_bm25.py is from the rank-bm25 package (Apache License 2.0, https://github.com/dorianbrown/rank_bm25).
+Guidance text: Liquor Control Victoria, vic.gov.au (CC BY 4.0).
+Licence register: Liquor Control Victoria (CC BY 4.0).
