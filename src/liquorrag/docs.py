@@ -1,4 +1,4 @@
-"""Render the README results block and resume bullets from results/*.json (every figure from code)."""
+"""Render the README results block from results/*.json (every figure from code)."""
 
 from __future__ import annotations
 
@@ -50,22 +50,8 @@ def table(r: dict, v1: dict, fails: list[dict]) -> str:
     return "| Item | Value |\n|---|---|\n" + "\n".join(rows) + "\n"
 
 
-def bullets(r: dict, v1: dict, fails: list[dict]) -> str:
-    t, rm, rr = r["test"], r["ablations"]["retrieval_mode"], r["ablations"]["rerank"]
-    return (
-        "# Resume bullets (numbers from code)\n\n"
-        f"- Built an evidence-first RAG assistant over {r['corpus']['pages']} Victorian regulator pages ({r['corpus']['chunks']['medium']} chunks) with hybrid BM25 + dense retrieval, cross-encoder reranking, citation verification and a refusal policy; {pc(rm['hybrid']['evidence_recall@5'])} evidence recall@5 on a {r['gold']['total']}-question hand-labelled set.\n"
-        f"- Measured, not asserted: held-out test refusal accuracy {pc(t['refusal_accuracy'])} on adversarial and unanswerable questions, reranking lifted evidence MRR from {rr['without']['evidence_mrr']:.2f} to {rr['with']['evidence_mrr']:.2f}, with ablations over retrieval mode, chunk size and reranking, and {len(fails)} documented failures.\n"
-        "- Added a read-only data tool over a lakehouse gold layer (parameterised queries, no model-written SQL) and a router that sends counts to data and guidance to text; prompt-injection, compliance-ruling and out-of-jurisdiction questions are refused by rule.\n"
-        "- Found and reported a blocked primary source (the Act is only available from hosts that disallow crawlers) and built on permitted sources instead of working around it.\n"
-        "- FastAPI service and single-page UI with citations, pluggable LLM interface (local extractive default, Anthropic adapter), CI regression eval on a download-free embedder.\n"
-    )
-
-
 def sync() -> None:
     r, v1, f = load()
-    Path("docs").mkdir(exist_ok=True)
-    Path("docs/RESUME_BULLETS.md").write_text(bullets(r, v1, f), encoding="utf8")
     p = Path("README.md")
     p.write_text(
         re.sub(

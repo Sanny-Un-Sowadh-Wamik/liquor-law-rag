@@ -1,10 +1,10 @@
 # Decisions
 
 ## ADR-001: The Act is not in the corpus (2026-12-22)
-The brief's main source is the Liquor Control Reform Act 1998. legislation.vic.gov.au serves the Act only as PDF/DOCX on `content.legislation.vic.gov.au`
+The natural main source is the Liquor Control Reform Act 1998. legislation.vic.gov.au serves the Act only as PDF/DOCX on `content.legislation.vic.gov.au`
 (robots.txt `Disallow: /` for generic crawlers; `www.legislation.vic.gov.au` also disallows `*.pdf`/`*.doc*`), and AustLII returns HTTP 403 to automated clients.
-The owner's robots waiver covers only the P01 licence files, so nothing was fetched from those hosts and no text was invented. The assistant is built on the
-Liquor Control Victoria guidance pages (robots-allowed, CC BY 4.0) and refuses to quote the Act (`no_act` route). If the owner supplies the authorised DOCX,
+The one robots.txt exception in this portfolio covers only the lakehouse project's licence files, so nothing was fetched from those hosts and no text was invented. The assistant is built on the
+Liquor Control Victoria guidance pages (robots-allowed, CC BY 4.0) and refuses to quote the Act (`no_act` route). If the authorised DOCX is supplied,
 the section-aware parser path can be added; the architecture does not change.
 
 ## ADR-002: Exact cosine search, not a vector database (2026-12-22)

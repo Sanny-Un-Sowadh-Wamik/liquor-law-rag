@@ -4,12 +4,12 @@
 Goal: an evidence-first assistant for Victorian liquor licensing that cites sources, refuses when evidence is missing, answers data
 questions from the P01 licence data, and ships with a measured evaluation. The evaluation is the point.
 
-**Feasibility finding (2026-12-22).** The brief names the *Liquor Control Reform Act 1998* as the main corpus. legislation.vic.gov.au serves
+**Feasibility finding (2026-12-22).** The natural main source is the *Liquor Control Reform Act 1998*. legislation.vic.gov.au serves
 only the version list as HTML; the Act text is a PDF/DOCX on `content.legislation.vic.gov.au`, whose robots.txt disallows all generic crawlers
-(and `www.legislation.vic.gov.au` disallows `*.pdf`/`*.doc*`). AustLII returns HTTP 403 to automated clients. The owner's robots waiver covers
-only the P01 licence files. So **the Act text is not ingested and nothing is invented to replace it.** The system is built on sources that are
+(and `www.legislation.vic.gov.au` disallows `*.pdf`/`*.doc*`). AustLII returns HTTP 403 to automated clients. The one robots.txt exception in this portfolio covers
+only the lakehouse project's licence files. So **the Act text is not ingested and nothing is invented to replace it.** The system is built on sources that are
 permitted: Liquor Control Victoria's guidance pages on vic.gov.au (HTML, CC BY 4.0, robots-allowed) plus the P01 licence data. The Act parser
-is built and tested on synthetic Act-shaped text and activates if the owner drops the authorised DOCX in `data/raw/act/` (stated in the README).
+is built and tested on synthetic Act-shaped text and activates if the authorised DOCX is placed in `data/raw/act/` (stated in the README).
 
 ## Corpus
 Crawl from the Liquor Control Victoria hub, depth 2, liquor/RSA-related slugs only, at most 80 pages, 2 s between requests, identifiable

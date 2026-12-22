@@ -43,4 +43,3 @@ def test_readme_results_block_matches_result_files():
     readme = Path("README.md").read_text()
     block = readme[readme.index(docs.START) + len(docs.START) : readme.index(docs.END)]
     assert block == docs.table(r, v1, f)
-    assert Path("docs/RESUME_BULLETS.md").read_text() == docs.bullets(r, v1, f)

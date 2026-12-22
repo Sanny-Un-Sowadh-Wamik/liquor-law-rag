@@ -7,9 +7,9 @@ ablations, and every failure listed.
 
 ## An honest scope note
 
-The brief names the *Liquor Control Reform Act 1998* as the main corpus. **It is not included.** The Act is published only as PDF/DOCX on
-`content.legislation.vic.gov.au`, whose robots.txt disallows crawlers, and AustLII returns 403 to automated clients; the owner's robots
-waiver covers only the licence files. So the assistant is built on the guidance pages instead, refuses to quote the Act, and nothing was
+The natural main source is the *Liquor Control Reform Act 1998*. **It is not included.** The Act is published only as PDF/DOCX on
+`content.legislation.vic.gov.au`, whose robots.txt disallows crawlers, and AustLII returns 403 to automated clients; no robots.txt
+exception was made for it. So the assistant is built on the guidance pages instead, refuses to quote the Act, and nothing was
 fabricated to fill the gap ([DECISIONS.md](DECISIONS.md) ADR-001). Likewise **no LLM was evaluated**: the default generator is a local
 extractive one (it selects and cites sentences). An Anthropic adapter exists and is unit-tested against a mock, but no key was supplied.
 
@@ -78,6 +78,7 @@ make test lint typecheck
 
 ## Limitations
 
+- **It can quote the right kind of sentence from the wrong licence type.** For example, asking about Sunday hours for a *general* licence returns the *packaged liquor* hours. The citation shows the page the sentence came from, so check it before relying on an answer.
 - No Act text; pages may change after the retrieval date shown with each answer.
 - The generator is extractive; answer accuracy is limited by sentence selection, and multi-hop synthesis is poor without an LLM.
 - Gold set of 81 questions written by one person (me) from the same pages: easy to over-fit; no inter-annotator check.
