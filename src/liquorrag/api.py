@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from . import corpus as C
 from .data_tool import GOLD, DataTool
 from .embed import FastEmbedder, HashEmbedder
-from .generate import AnthropicLLM, ExtractiveLLM
+from .generate import AnthropicLLM, ExtractiveLLM, OpenAILLM
 from .index import CrossEncoder, Index
 from .rag import Assistant, Settings
 from .router import DISCLAIMER
@@ -33,7 +33,9 @@ def build_assistant() -> Assistant:
     rerank = os.environ.get("RERANK", "1") == "1"
     ce = CrossEncoder() if rerank else None
     index = Index(chunks, emb, Path("data/cache"), ce)
-    llm = AnthropicLLM() if os.environ.get("LLM") == "anthropic" else ExtractiveLLM(emb, scorer=ce)
+    provider = os.environ.get("LLM", "")
+    remote = {"anthropic": AnthropicLLM, "openai": OpenAILLM}.get(provider)
+    llm = remote() if remote else ExtractiveLLM(emb, scorer=ce)
     data = DataTool() if (GOLD / "dim_licence.parquet").exists() else None
     gate = {"min_dense": 0.5, "min_cover": 0.3}
     ev = Path("results/eval.json")

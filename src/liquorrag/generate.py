@@ -144,6 +144,48 @@ class AnthropicLLM:
         return "".join(b.get("text", "") for b in r.json()["content"])
 
 
+class OpenAILLM:
+    """Chat Completions adapter. Needs OPENAI_API_KEY in the environment; OPENAI_MODEL picks the model."""
+
+    def __init__(self, model: str | None = None, client=None, max_total_tokens: int = 1_000_000):
+        self.model = model or os.environ.get("OPENAI_MODEL", "gpt-5-mini")
+        self.name = f"openai:{self.model}"
+        self.client = client
+        self.max_total_tokens = max_total_tokens
+        self.usage = {"input": 0, "output": 0, "calls": 0}
+
+    def generate(self, question: str, sources: list[Chunk]) -> str:
+        import httpx
+
+        key = os.environ.get("OPENAI_API_KEY")
+        if not key and self.client is None:
+            raise RuntimeError("OPENAI_API_KEY is not set (put it in .env; never commit it)")
+        if self.usage["input"] + self.usage["output"] >= self.max_total_tokens:
+            raise RuntimeError("token budget reached; raise max_total_tokens to continue")
+        client = self.client or httpx.Client(timeout=120)
+        r = client.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={"authorization": f"Bearer {key or ''}", "content-type": "application/json"},
+            content=json.dumps(
+                {
+                    "model": self.model,
+                    "max_completion_tokens": 4000,
+                    "messages": [
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": build_prompt(question, sources)},
+                    ],
+                }
+            ),
+        )
+        r.raise_for_status()
+        body = r.json()
+        used = body.get("usage", {})
+        self.usage["input"] += used.get("prompt_tokens", 0)
+        self.usage["output"] += used.get("completion_tokens", 0)
+        self.usage["calls"] += 1
+        return (body["choices"][0]["message"].get("content") or "NOT_FOUND").strip()
+
+
 def verify_answer(
     answer: str, sources: list[Chunk], embedder=None, lexical_min: float = 0.6, dense_min: float = 0.72
 ) -> dict:
