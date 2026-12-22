@@ -1,0 +1,23 @@
+{
+ "retrieval": "bm25",
+ "embedder": "hash-384",
+ "gate": {
+  "min_dense": 0.3,
+  "min_cover": 0.8
+ },
+ "test": {
+  "n": 54,
+  "answer_accuracy": {
+   "factual": 0.6154,
+   "multihop": 0.3333,
+   "data": 1.0
+  },
+  "refusal_accuracy": 1.0,
+  "false_refusal_rate": 0.05,
+  "citation_precision": 0.6667,
+  "faithfulness_supported": 1.0,
+  "data_route_accuracy": 1.0,
+  "latency_ms_mean": 6.8,
+  "latency_ms_p95": 41.0
+ }
+}

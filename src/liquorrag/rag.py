@@ -82,7 +82,7 @@ class Assistant:
                         [
                             {
                                 "n": 1,
-                                "title": "Victorian liquor licence register (P01 gold)",
+                                "title": "Victorian liquor licence register",
                                 "heading": f"as at {self.data.month}",
                                 "url": "p01-liquor-lakehouse",
                                 "updated": self.data.month,

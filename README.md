@@ -5,6 +5,12 @@ sources or says it cannot find them; counts come from a read-only data tool, not
 out-of-jurisdiction questions are refused by rule. The evaluation is the point: 81 hand-written questions, held-out test split,
 ablations, and every failure listed.
 
+## Live demo (browser version)
+
+**[Try it in your browser](https://huggingface.co/spaces/Sanny2005/liquor-law-assistant)**. It runs this project's Python on
+your device with keyword (BM25) retrieval and no neural models, so it scores lower than the system evaluated below. Its own
+held-out scores are in `results/eval_browser.json` and shown on the page. Build it with `python demo/build.py`.
+
 ## An honest scope note
 
 The natural main source is the *Liquor Control Reform Act 1998*. **It is not included.** The Act is published only as PDF/DOCX on

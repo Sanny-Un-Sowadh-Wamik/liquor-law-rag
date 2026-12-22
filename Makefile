@@ -20,6 +20,6 @@ serve:
 test:
 	uv run pytest -q
 lint:
-	uv run ruff check src tests eval && uv run ruff format --check src tests eval
+	uv run ruff check src tests eval demo && uv run ruff format --check src tests eval demo
 typecheck:
 	uv run mypy src
